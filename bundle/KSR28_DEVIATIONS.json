@@ -1,0 +1,20 @@
+{
+  "schema": "cain42.ksr28.deviations.v1",
+  "deviations": [
+    {
+      "id": "D1",
+      "when": "pre-seal, after the campaign, before the bundle",
+      "what": "the runner stored p_one_sided at 3 significant figures; every statistic was recomputed from the raw rows at full precision",
+      "row_changed": false,
+      "threshold_changed": false,
+      "verdict_source": "recomputation from the sealed rows"
+    },
+    {
+      "id": "D2",
+      "when": "pre-seal",
+      "what": "engine hash for run.py amended after the precision fix; the freeze records the amended hash",
+      "row_changed": false,
+      "threshold_changed": false
+    }
+  ]
+}

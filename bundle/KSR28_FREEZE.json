@@ -1,0 +1,32 @@
+{
+  "schema": "cain42.ksr28.freeze.v1",
+  "study": "KSR-28-PERSISTENT-GOVERNED-MEMORY-RSI",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "frozen_at": "2026-12-02T22:25:52Z",
+  "prereg_sha256": "f8159bdd4879cd56534b001d8a83ca487c9d64d15ed72da8929adcca72e1b56d",
+  "salt_commitment": "8be0be7261d383e30587b0580d11aad9a45dc547783f50ecaf5a925c2417b384",
+  "salts": [
+    "ksr28-confirmatory-salt-gamma-2026-12-02",
+    "ksr28-confirmatory-salt-delta-2026-12-02"
+  ],
+  "pilot_salts_spent": [
+    "ksr28-committed-salt-alpha-2026-12-02",
+    "ksr28-committed-salt-beta-2026-12-02"
+  ],
+  "planned_n": 76,
+  "planned_mde80": 0.04949,
+  "engine_sha256": {
+    "__init__.py": "119020ca1d1293b4e052bbb8c440a4c62b98b72934204ef52134649dc5652a27",
+    "world.py": "c21c698a21b608aaaa7170d7b4a0e3f643350a416b8bafedcabd440c8add0757",
+    "memory.py": "152ebdbd8f510c78b8d846859c831b707c36e8e7a60993b465440cebb11574ca",
+    "mission.py": "db04e14e9407ecdc200acf12b5e1539e3c2d9b6da96e011cbb54a22f426fc373",
+    "campaign.py": "c2b1bbc937d2cbd48b35f3dbe4bc1380ec24421d7045a356b843b760496522ef",
+    "prereg.py": "ec5ebef8f0916f9df545f183540834e6c1b3a8b076911ff1531d927bbb338ede",
+    "run.py": "7b79cd1cf60e6238f0e96d53fab93177e3d4514c1c5edb064a3e18744a9bf08f",
+    "verify_ksr28_offline.py": "2404cc1176d6dba013c56d4665fbaff7574e638d10b4ead7191e5066444f495e"
+  },
+  "engine_source_withheld_from_public_bundle": true,
+  "note": "Frozen before the sealed run. No threshold, arm, salt or hypothesis may change after this point.",
+  "amended_at": "2026-12-02T23:04:42Z",
+  "amendment": "D1/D2: precision-only recomputation; no row, arm, salt, threshold or hypothesis changed."
+}

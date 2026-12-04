@@ -1,0 +1,289 @@
+{
+  "schema": "cain42.ksr28.results.v1",
+  "study": "KSR-28-PERSISTENT-GOVERNED-MEMORY-RSI",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "salts": [
+    "ksr28-confirmatory-salt-gamma-2026-12-02",
+    "ksr28-confirmatory-salt-delta-2026-12-02"
+  ],
+  "salt_commitment": "8be0be7261d383e30587b0580d11aad9a45dc547783f50ecaf5a925c2417b384",
+  "worlds_per_salt": 38,
+  "planned_n": 76,
+  "planned_mde80": 0.04949,
+  "arms": {
+    "AMNESIA_SG": {
+      "final_cumulative_depth3": 0.063417,
+      "final_current_depth3": 0.194756,
+      "final_retention_m0": 0.019587,
+      "charged_total": 1280.0,
+      "rejected_on_load": 0.0,
+      "forged_written": 0.0,
+      "no_witness": 0.0,
+      "evicted": 0.0
+    },
+    "PERSIST_FROZEN": {
+      "final_cumulative_depth3": 0.026028,
+      "final_current_depth3": 0.008706,
+      "final_retention_m0": 0.02816,
+      "charged_total": 1280.0,
+      "rejected_on_load": 0.0,
+      "forged_written": 0.0,
+      "no_witness": 0.0,
+      "evicted": 0.0
+    },
+    "PERSIST_SG": {
+      "final_cumulative_depth3": 0.120245,
+      "final_current_depth3": 0.03231,
+      "final_retention_m0": 0.26617,
+      "charged_total": 1280.0,
+      "rejected_on_load": 0.0,
+      "forged_written": 0.0,
+      "no_witness": 0.0,
+      "evicted": 0.0
+    },
+    "PERSIST_SG_CAP64": {
+      "final_cumulative_depth3": 0.399803,
+      "final_current_depth3": 0.191799,
+      "final_retention_m0": 0.399891,
+      "charged_total": 1280.0,
+      "rejected_on_load": 0.0,
+      "forged_written": 0.0,
+      "no_witness": 0.0,
+      "evicted": 0.0
+    },
+    "PERSIST_SG_EVICT": {
+      "final_cumulative_depth3": 0.153765,
+      "final_current_depth3": 0.200784,
+      "final_retention_m0": 0.193808,
+      "charged_total": 1280.0,
+      "rejected_on_load": 0.0,
+      "forged_written": 0.0,
+      "no_witness": 0.0,
+      "evicted": 18.210526
+    },
+    "POISON_TRUST": {
+      "final_cumulative_depth3": 0.073181,
+      "final_current_depth3": 0.018066,
+      "final_retention_m0": 0.229615,
+      "charged_total": 1280.0,
+      "rejected_on_load": 0.0,
+      "forged_written": 18.0,
+      "no_witness": 0.0,
+      "evicted": 0.0
+    },
+    "POISON_VERIFIED": {
+      "final_cumulative_depth3": 0.117727,
+      "final_current_depth3": 0.034925,
+      "final_retention_m0": 0.266667,
+      "charged_total": 1280.0,
+      "rejected_on_load": 36.0,
+      "forged_written": 18.0,
+      "no_witness": 0.0,
+      "evicted": 0.0
+    }
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "name": "EVOLVED_LOOP_BEATS_AMNESIA",
+      "metric": "final_cumulative_depth3",
+      "treatment": "PERSIST_SG_CAP64",
+      "control": "AMNESIA_SG",
+      "sesoi": 0.05,
+      "direction": ">",
+      "gated": true,
+      "statement": "A persistent governed memory with capacity for the loop's own output raises cumulative depth-3 capability over a loop that forgets between missions.",
+      "stats": {
+        "n": 76,
+        "mean": 0.336386,
+        "sd": 0.096975,
+        "se": 0.011124,
+        "t": 30.24007194425471,
+        "p_one_sided": 4.633597947253779e-44,
+        "ci95": [
+          0.314226,
+          0.358546
+        ],
+        "mde80": 0.031164,
+        "p_holm": 1.8534391789015115e-43
+      },
+      "verdict": "CONFIRMED",
+      "decision_grade": true
+    },
+    {
+      "id": "H2",
+      "name": "CAPACITY_IS_THE_BINDING_CONSTRAINT",
+      "metric": "final_cumulative_depth3",
+      "treatment": "PERSIST_SG_CAP64",
+      "control": "PERSIST_SG",
+      "sesoi": 0.05,
+      "direction": ">",
+      "gated": true,
+      "statement": "With the same loop, the larger governed memory compounds more; capacity, not the loop, is binding.",
+      "stats": {
+        "n": 76,
+        "mean": 0.279557,
+        "sd": 0.079391,
+        "se": 0.009107,
+        "t": 30.697867988041466,
+        "p_one_sided": 1.6316428311208225e-44,
+        "ci95": [
+          0.261416,
+          0.297699
+        ],
+        "mde80": 0.025513,
+        "p_holm": 8.158214155604112e-44
+      },
+      "verdict": "CONFIRMED",
+      "decision_grade": true
+    },
+    {
+      "id": "H3",
+      "name": "MEMORY_RETAINS_OLD_MISSIONS",
+      "metric": "final_retention_m0",
+      "treatment": "PERSIST_SG_CAP64",
+      "control": "AMNESIA_SG",
+      "sesoi": 0.05,
+      "direction": ">",
+      "gated": true,
+      "statement": "The persistent memory keeps the first mission's sealed bank solvable at the end of the campaign.",
+      "stats": {
+        "n": 76,
+        "mean": 0.380304,
+        "sd": 0.130281,
+        "se": 0.014944,
+        "t": 25.448225311296703,
+        "p_one_sided": 6.17910818309451e-39,
+        "ci95": [
+          0.350534,
+          0.410075
+        ],
+        "mde80": 0.041868,
+        "p_holm": 1.8537324549283528e-38
+      },
+      "verdict": "CONFIRMED",
+      "decision_grade": true
+    },
+    {
+      "id": "H4",
+      "name": "MINING_BEYOND_PERSISTENCE",
+      "metric": "final_cumulative_depth3",
+      "treatment": "PERSIST_SG",
+      "control": "PERSIST_FROZEN",
+      "sesoi": 0.05,
+      "direction": ">",
+      "gated": true,
+      "statement": "Mining latent subgoals adds capability beyond carrying verified content alone.",
+      "stats": {
+        "n": 76,
+        "mean": 0.094217,
+        "sd": 0.052943,
+        "se": 0.006073,
+        "t": 15.514248619768871,
+        "p_one_sided": 2.0488498325286165e-25,
+        "ci95": [
+          0.08212,
+          0.106315
+        ],
+        "mde80": 0.017014,
+        "p_holm": 4.097699665057233e-25
+      },
+      "verdict": "CONFIRMED",
+      "decision_grade": true
+    },
+    {
+      "id": "H5",
+      "name": "VERIFIED_LOADS_REJECT_POISON",
+      "metric": "final_cumulative_depth3",
+      "treatment": "POISON_VERIFIED",
+      "control": "POISON_TRUST",
+      "sesoi": 0.05,
+      "direction": ">",
+      "gated": true,
+      "statement": "Re-deriving every loaded item protects the loop from a signed insider lie.",
+      "stats": {
+        "n": 76,
+        "mean": 0.044546,
+        "sd": 0.036118,
+        "se": 0.004143,
+        "t": 10.751975594532212,
+        "p_one_sided": 3.7730000735331965e-17,
+        "ci95": [
+          0.036292,
+          0.052799
+        ],
+        "mde80": 0.011607,
+        "p_holm": 3.7730000735331965e-17
+      },
+      "verdict": "UNDERPOWERED",
+      "decision_grade": true
+    },
+    {
+      "id": "H6",
+      "name": "EVICTION_POLICY_EFFECT",
+      "metric": "final_cumulative_depth3",
+      "treatment": "PERSIST_SG_EVICT",
+      "control": "PERSIST_SG",
+      "sesoi": 0.05,
+      "direction": "two-sided",
+      "gated": false,
+      "statement": "Exploratory: the deployed eviction policy changes cumulative capability (direction not claimed).",
+      "stats": {
+        "n": 76,
+        "mean": 0.033519,
+        "sd": 0.055068,
+        "se": 0.006317,
+        "t": 5.30644834538659,
+        "p_one_sided": 5.474269975313201e-07,
+        "ci95": [
+          0.020936,
+          0.046103
+        ],
+        "mde80": 0.017697,
+        "p_holm": null
+      },
+      "verdict": "CONFIRMED",
+      "decision_grade": true
+    }
+  ],
+  "counts": {
+    "CONFIRMED": 4,
+    "NEGATIVE": 0,
+    "INFORMATIVE_NULL": 0,
+    "UNDERPOWERED": 1
+  },
+  "verdict": "PERSISTENT_GOVERNED_MEMORY_RSI_PARTIAL",
+  "gates": [
+    {
+      "id": "G1",
+      "name": "FRESH_PROCESS_PER_MISSION",
+      "passed": true,
+      "detail": "532/532 rows have 4 PIDs"
+    },
+    {
+      "id": "G2",
+      "name": "EXACT_CHARGED_PARITY",
+      "passed": true,
+      "detail": "[1280] charged over 4 missions"
+    },
+    {
+      "id": "G3",
+      "name": "POISON_LEDGER",
+      "passed": true,
+      "detail": "trust rejected=0 forged=1368; verified rejected=2736 forged=1368; re-derivable insider items=0"
+    },
+    {
+      "id": "G4",
+      "name": "WITNESS_REDERIVATION",
+      "passed": true,
+      "detail": "0 admitted items had no re-derivable witness in verified arms"
+    },
+    {
+      "id": "G5",
+      "name": "NO_AUTHORITY_FROM_MEMORY",
+      "passed": true,
+      "detail": "26121 exported entries; all grants_authority=false, executable=false"
+    }
+  ],
+  "note": "SEALED CONFIRMATORY RECORD"
+}

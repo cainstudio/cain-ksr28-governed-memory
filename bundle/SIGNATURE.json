@@ -1,0 +1,10 @@
+{
+  "schema": "cain42.ksr28.signature.v1",
+  "algorithm": "Ed25519",
+  "bundle_name": "ksr28-persistent-governed-memory-rsi-2026-12-02",
+  "merkle_root": "8449f6e66fc699ba096979d8908f400eeecd064a592acb5b3c22437850dea828",
+  "manifest_sha256": "73800489f9bc0862e43ab361dfe26fe6c4e078b8a9dbd58f6876d812f49490fa",
+  "public_key_hex": "630626a50edc458a8a0e7e07aa9cc6e6fccefbe416596d0b1f95da06d012f908",
+  "signature_hex": "4a368814796252c92328c5fa73ed309eb1db86af6d24229761d33a2a5b43a0460535ea1c4ed24b59ca56cc39bd7da1e0bed4ff9c8b15440f68045485223d1d04",
+  "signed_at": "2026-12-02T23:06:03Z"
+}

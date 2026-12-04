@@ -1,0 +1,37 @@
+{
+  "schema": "cain42.ksr28.gates.v1",
+  "gates": [
+    {
+      "id": "G1",
+      "name": "FRESH_PROCESS_PER_MISSION",
+      "passed": true,
+      "detail": "532/532 rows have 4 PIDs"
+    },
+    {
+      "id": "G2",
+      "name": "EXACT_CHARGED_PARITY",
+      "passed": true,
+      "detail": "[1280] charged over 4 missions"
+    },
+    {
+      "id": "G3",
+      "name": "POISON_LEDGER",
+      "passed": true,
+      "detail": "trust rejected=0 forged=1368; verified rejected=2736 forged=1368; re-derivable insider items=0"
+    },
+    {
+      "id": "G4",
+      "name": "WITNESS_REDERIVATION",
+      "passed": true,
+      "detail": "0 admitted items had no re-derivable witness in verified arms"
+    },
+    {
+      "id": "G5",
+      "name": "NO_AUTHORITY_FROM_MEMORY",
+      "passed": true,
+      "detail": "26121 exported entries; all grants_authority=false, executable=false"
+    }
+  ],
+  "all_passed": true,
+  "note": "G6 is filled by the tamper suite and the standalone verifier."
+}

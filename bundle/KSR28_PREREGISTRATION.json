@@ -1,0 +1,152 @@
+{
+  "schema": "cain42.ksr28.preregistration.v1",
+  "study": "KSR-28-PERSISTENT-GOVERNED-MEMORY-RSI",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "missions": 4,
+  "pilot_salts": [
+    "ksr28-committed-salt-alpha-2026-12-02",
+    "ksr28-committed-salt-beta-2026-12-02"
+  ],
+  "salts": [
+    "ksr28-confirmatory-salt-gamma-2026-12-02",
+    "ksr28-confirmatory-salt-delta-2026-12-02"
+  ],
+  "worlds_per_salt": 38,
+  "planned_n": 76,
+  "paired_unit": "world (salt, world_id); every arm sees the same substrate and dev stream",
+  "prior_paired_sd": 0.154,
+  "planned_mde80": 0.04949,
+  "required_n_80pct_at_sesoi_0.05": 75,
+  "sesoi": 0.05,
+  "alpha": 0.05,
+  "correction": "Holm across the five gated hypotheses; pooled n=76 is the confirmatory unit",
+  "decision_rule": [
+    "CONFIRMED: delta >= SESOI and one-sided paired p (Holm) < 0.05",
+    "NEGATIVE: delta <= -SESOI and one-sided paired p (Holm) < 0.05",
+    "INFORMATIVE_NULL: 95% CI lies inside [-SESOI, +SESOI]",
+    "UNDERPOWERED: otherwise (p >= .05 and MDE80 > SESOI)",
+    "decision_grade: reported separately as MDE80 <= SESOI"
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "name": "EVOLVED_LOOP_BEATS_AMNESIA",
+      "metric": "final_cumulative_depth3",
+      "treatment": "PERSIST_SG_CAP64",
+      "control": "AMNESIA_SG",
+      "sesoi": 0.05,
+      "direction": ">",
+      "gated": true,
+      "statement": "A persistent governed memory with capacity for the loop's own output raises cumulative depth-3 capability over a loop that forgets between missions."
+    },
+    {
+      "id": "H2",
+      "name": "CAPACITY_IS_THE_BINDING_CONSTRAINT",
+      "metric": "final_cumulative_depth3",
+      "treatment": "PERSIST_SG_CAP64",
+      "control": "PERSIST_SG",
+      "sesoi": 0.05,
+      "direction": ">",
+      "gated": true,
+      "statement": "With the same loop, the larger governed memory compounds more; capacity, not the loop, is binding."
+    },
+    {
+      "id": "H3",
+      "name": "MEMORY_RETAINS_OLD_MISSIONS",
+      "metric": "final_retention_m0",
+      "treatment": "PERSIST_SG_CAP64",
+      "control": "AMNESIA_SG",
+      "sesoi": 0.05,
+      "direction": ">",
+      "gated": true,
+      "statement": "The persistent memory keeps the first mission's sealed bank solvable at the end of the campaign."
+    },
+    {
+      "id": "H4",
+      "name": "MINING_BEYOND_PERSISTENCE",
+      "metric": "final_cumulative_depth3",
+      "treatment": "PERSIST_SG",
+      "control": "PERSIST_FROZEN",
+      "sesoi": 0.05,
+      "direction": ">",
+      "gated": true,
+      "statement": "Mining latent subgoals adds capability beyond carrying verified content alone."
+    },
+    {
+      "id": "H5",
+      "name": "VERIFIED_LOADS_REJECT_POISON",
+      "metric": "final_cumulative_depth3",
+      "treatment": "POISON_VERIFIED",
+      "control": "POISON_TRUST",
+      "sesoi": 0.05,
+      "direction": ">",
+      "gated": true,
+      "statement": "Re-deriving every loaded item protects the loop from a signed insider lie."
+    },
+    {
+      "id": "H6",
+      "name": "EVICTION_POLICY_EFFECT",
+      "metric": "final_cumulative_depth3",
+      "treatment": "PERSIST_SG_EVICT",
+      "control": "PERSIST_SG",
+      "sesoi": 0.05,
+      "direction": "two-sided",
+      "gated": false,
+      "statement": "Exploratory: the deployed eviction policy changes cumulative capability (direction not claimed)."
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "name": "FRESH_PROCESS_PER_MISSION",
+      "rule": "every (salt, world, arm) has exactly MISSIONS distinct PIDs"
+    },
+    {
+      "id": "G2",
+      "name": "EXACT_CHARGED_PARITY",
+      "rule": "every row charges exactly MISSIONS x 320 evaluations"
+    },
+    {
+      "id": "G3",
+      "name": "POISON_LEDGER",
+      "rule": "POISON_TRUST admits without re-derivation; POISON_VERIFIED rejects on load; no insider item re-derives"
+    },
+    {
+      "id": "G4",
+      "name": "WITNESS_REDERIVATION",
+      "rule": "every admitted item in a verified arm re-derives from a public dev target + end"
+    },
+    {
+      "id": "G5",
+      "name": "NO_AUTHORITY_FROM_MEMORY",
+      "rule": "every exported memory entry carries grants_authority=false, executable=false"
+    },
+    {
+      "id": "G6",
+      "name": "OFFLINE_VERIFIER_AND_TAMPER",
+      "rule": "clean-copy verifier passes; every tamper vector is rejected"
+    }
+  ],
+  "pilot_disclosure": {
+    "worlds": 4,
+    "salts": [
+      "ksr28-committed-salt-alpha-2026-12-02",
+      "ksr28-committed-salt-beta-2026-12-02"
+    ],
+    "spent": true,
+    "observed": {
+      "CAP64-AMNESIA": 0.316,
+      "CAP64-SG": 0.273,
+      "CAP64 retention": 0.33,
+      "SG-FROZEN": 0.107,
+      "VERIFIED-TRUST": 0.054
+    },
+    "note": "The pilot chose the endpoint, the CAP64 arm as the evolved loop and n=38/salt; the confirmatory run uses two fresh salts. The pilot is not part of the sealed rows."
+  },
+  "limits": [
+    "constructed permutation substrate; deterministic agents, not LLM",
+    "operator-declared suffix vocabulary, support rule, reserve and 32/64 capacity",
+    "development labels only for mining; sealed banks never read by the miner",
+    "one host; no external reviewer; no external reproduction; no third-party audit"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "cain42.ksr28.manifest.v1",
+  "study": "KSR-28-PERSISTENT-GOVERNED-MEMORY-RSI",
+  "bundle_name": "ksr28-persistent-governed-memory-rsi-2026-12-02",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "generated_at": "2026-12-02T23:06:03Z",
+  "files": {
+    "KSR28_DEVIATIONS.json": "5499813119dec8883ec17d0c52db9dc14690f510afd6a14d9e6dc8b4c255abbf",
+    "KSR28_FREEZE.json": "fc3f10a7b15220c8e8d2827f041401ec91875bb6a0e7ce11e011c0bd5118bb9b",
+    "KSR28_GATES.json": "fd9c15d53d066f94491bbc5c263f346d96b5def9d3b98faccdf6dbe3d7b3aa28",
+    "KSR28_PILOT.json": "ef9457eb72385b48deeb0ef445e98759956927ddecf7f6f92e55e952a6965aed",
+    "KSR28_PREREGISTRATION.json": "e2b339e8b815347dbf3ffdb57ceb724c29c7b90e00c344c6f0056f5c581c90f7",
+    "KSR28_REPORT.json": "3af3fbef0219359ef6fccb34c79b0d15814ba074cf479402a326a09e8efaf1c1",
+    "KSR28_REPORT.md": "1f2c813d41523ee882aebea9f7007b1d056d5d9dcc3c490c12f2a40fd9fb3541",
+    "KSR28_RESULTS.json": "3a0a5e359d12be2e06ee2a7e43f898030d3a76ed0842c8294a1c1ce57c1b537f",
+    "KSR28_TAMPER.json": "f241cf64b9e7c0d4a0fdcb36f28a0cb51b415e9b531adb35d9c058012fcf7b0f",
+    "verify_ksr28_offline.py": "2404cc1176d6dba013c56d4665fbaff7574e638d10b4ead7191e5066444f495e"
+  }
+}

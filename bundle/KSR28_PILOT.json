@@ -1,0 +1,17 @@
+{
+  "schema": "cain42.ksr28.pilot.v1",
+  "salts": [
+    "ksr28-committed-salt-alpha-2026-12-02",
+    "ksr28-committed-salt-beta-2026-12-02"
+  ],
+  "worlds": 4,
+  "spent": true,
+  "observed": {
+    "CAP64-AMNESIA": 0.316,
+    "CAP64-SG": 0.273,
+    "CAP64 retention": 0.33,
+    "SG-FROZEN": 0.107,
+    "VERIFIED-TRUST": 0.054
+  },
+  "note": "The pilot chose the endpoint, the CAP64 arm as the evolved loop and n=38/salt; the confirmatory run uses two fresh salts. The pilot is not part of the sealed rows."
+}
